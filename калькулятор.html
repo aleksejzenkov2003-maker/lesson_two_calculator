@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FamilyBudget - семейный бюджет онлайн</title>
+  <meta name="description" content="Удобный учет доходов и расходов семьи: добавляйте операции, следите за балансом и планируйте бюджет.">
+  <link rel="stylesheet" href="./styles/main.css">
+</head>
+<body>
+  <!-- ===== ШАПКА И ПРИВЕТСТВЕННЫЙ ЛЕНДИНГ ===== -->
+  <header class="hero">
+    <div class="hero__badge">Сервис для семьи</div>
+    <h1>FamilyBudget</h1>
+    <p class="hero__subtitle">
+      Простой способ контролировать семейные доходы и расходы в одном месте.
+    </p>
+    <a class="hero__cta" href="#budgetApp">Начать учет</a>
+  </header>
+
+  <!-- ===== КОРОТКИЙ БЛОК ПРЕИМУЩЕСТВ ===== -->
+  <section class="features">
+    <article class="feature-card">
+      <h2>Понятный интерфейс</h2>
+      <p>Добавляйте операции за несколько секунд и сразу видите результат.</p>
+    </article>
+    <article class="feature-card">
+      <h2>Честная статистика</h2>
+      <p>Отдельный подсчет доходов, расходов и итогового баланса.</p>
+    </article>
+    <article class="feature-card">
+      <h2>Тема на выбор</h2>
+      <p>Переключайте светлую и темную тему кнопкой в правом нижнем углу.</p>
+    </article>
+  </section>
+
+  <!-- ===== ОСНОВНОЙ БЛОК КАЛЬКУЛЯТОРА ===== -->
+  <main id="budgetApp" class="app">
+    <section class="card">
+      <h3>Добавить операцию</h3>
+      <div class="controls">
+        <input id="titleInput" placeholder="Описание">
+        <input id="amountInput" type="number" placeholder="Сумма">
+        <select id="typeSelect">
+          <option value="income">Доход</option>
+          <option value="expense">Расход</option>
+        </select>
+        <button id="addBtn">Добавить</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>Статистика</h3>
+      <p>Общий доход: <span id="incomeTotal">0</span> ₽</p>
+      <p>Общий расход: <span id="expenseTotal">0</span> ₽</p>
+      <p class="balance">Баланс: <span id="balanceTotal">0</span> ₽</p>
+    </section>
+
+    <section class="card">
+      <h3>Операции</h3>
+      <ul id="transactionList"></ul>
+    </section>
+  </main>
+
+  <!-- ===== КНОПКА ТЕМЫ (ПРАВЫЙ НИЖНИЙ УГОЛ) ===== -->
+  <!--
+    Кнопка всегда видна пользователю.
+    Логика переключения и сохранения темы находится в scripts/app.js.
+  -->
+  <button
+    id="themeToggleBtn"
+    class="theme-toggle"
+    type="button"
+    aria-label="Переключить тему"
+    title="Переключить тему"
+  >🌓</button>
+
+  <script src="./scripts/app.js"></script>
+</body>
+</html>
